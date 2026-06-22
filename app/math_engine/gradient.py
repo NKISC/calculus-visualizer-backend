@@ -1,12 +1,6 @@
-"""Gradient computation placeholder."""
+import sympy
+from app.math_engine.derivative import compute_derivative
 
-from typing import Any
 
-
-def compute_gradient(expression: Any, variables: list[str]) -> Any:
-    """Compute a future gradient vector for a scalar field.
-
-    TODO: Implement with SymPy once scalar field handling is added.
-    """
-
-    raise NotImplementedError("Gradient computation is not implemented yet.")
+def compute_gradient(expression: str, variables: list[str]) -> list[sympy.Expr | sympy.nan]:
+    return [compute_derivative(expression, variable) for variable in variables]

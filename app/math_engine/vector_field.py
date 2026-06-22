@@ -27,10 +27,3 @@ def evaluate_vector_field(vector_field: list[str],
 
     return result
 
-
-def evaluate_vector_field_multiple(vector_field: list[str], variables: list[str],
-                                   points: list[dict[str, float]]) -> list[list[float]]:
-    results = []
-    for point in points:
-        results.append(evaluate_vector_field(vector_field, variables, point))
-    return results

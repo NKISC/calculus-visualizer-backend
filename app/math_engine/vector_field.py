@@ -26,4 +26,3 @@ def evaluate_vector_field(vector_field: list[str],
             result.append(val)
 
     return result
-

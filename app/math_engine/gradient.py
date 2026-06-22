@@ -1,13 +1,6 @@
-from typing import Union
-
-from sympy import Symbol, Derivative
-
-from app.math_engine.parser import parse_expression
+import sympy
+from app.math_engine.derivative import compute_derivative
 
 
-def compute_gradient(expression: Union[str, list[str]], variables: list[str]) -> Union[list, list[list]]:
-    symbols = [Symbol(v) for v in variables]
-
-    if isinstance(expression, str):
-        f = parse_expression(expression)
-        return [Derivative(f, sym).doit() for sym in symbols]
+def compute_gradient(expression: str, variables: list[str]) -> list[sympy.Expr | sympy.nan]:
+    return [compute_derivative(expression, variable) for variable in variables]
